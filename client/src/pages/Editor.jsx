@@ -255,6 +255,16 @@ function WebsiteEditor() {
                             value={code}
                             language='html'
                             onChange={(v) => setCode(v)}
+                            options={{
+                                wordWrap: "on",
+                                automaticLayout: true,
+                                formatOnPaste: true,
+                            }}
+                            onMount={(editor) => {
+                                setTimeout(() => {
+                                    editor.getAction("editor.action.formatDocument")?.run()
+                                }, 150)
+                            }}
                         />
 
                     </motion.div>
