@@ -2,7 +2,7 @@ import React from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 import Home from './pages/Home.jsx'
 import useGetCurrentUser from './hooks/useCurrentUser.jsx'
-export const serverUrl = "http://localhost:8000"
+export const serverUrl = "https://genweb-ai-cdnr.onrender.com"
 import { useSelector } from 'react-redux'
 import Dashboard from './pages/Dashboard'
 import Generate from './pages/Generate'
