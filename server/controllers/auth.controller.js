@@ -14,10 +14,12 @@ export const googleAuth = async (req, res) => {
         }
         const token = await jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "7d" })
 
+        const isProd = process.env.NODE_ENV === "production" || process.env.FRONTEND_URL?.startsWith("https://")
+
         res.cookie("token", token, {
             httpOnly: true,
-            secure: false,
-            sameSite: "strict",
+            secure: isProd,
+            sameSite: isProd ? "none" : "strict",
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
 
@@ -31,10 +33,12 @@ export const googleAuth = async (req, res) => {
 
 export const logOut = async (req, res) => {
     try {
+        const isProd = process.env.NODE_ENV === "production" || process.env.FRONTEND_URL?.startsWith("https://")
+
         res.clearCookie("token", {
             httpOnly: true,
-            secure: false,
-            sameSite: "strict"
+            secure: isProd,
+            sameSite: isProd ? "none" : "strict"
         })
 
         return res.status(200).json({ message: "log out successfully" })
